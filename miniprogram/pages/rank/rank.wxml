@@ -1,0 +1,15 @@
+<view class="body">
+    <view class="title">超级排行榜</view>
+
+    <view class="rank-list">
+        <view class="rank" wx:for="{{ rank }}" wx:key="index">
+            <view class="rank-top">
+                <image class="avatar" src="{{ item.avatarUrl }}" alt="" />
+                <text class="nickname">{{ item.nickName }}</text>
+                <text class="num">共答对{{ item.num }}道题</text>
+            </view>
+            <view class="rank-bottom">{{ item.time }}</view>
+        </view>
+    </view>
+
+</view>

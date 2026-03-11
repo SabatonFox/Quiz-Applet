@@ -1,0 +1,29 @@
+<view class="body">
+    <image class="bg-image" src="../../images/bg.jpeg"></image>
+    <view class="question">
+        <view class="title">
+            {{ number + 1 }}、 {{ list[answerNow].title }}
+        </view>
+        <view class="option">
+            <view wx:if="{{number < 10}}">
+              <view 
+                class="option-item {{ select === optionList[index] ? status : ''}}"
+                bindtap="{{flagg === 0 ? 'xyz1' : ''}}" 
+                data-item="{{ optionList[index] }}"
+                wx:for="{{ list[answerNow].option }}"
+                wx:key="index"
+              >
+                 {{ optionList[index] }}. {{ item }}
+              </view>
+            </view>
+            <view wx:else>
+              <input disabled="{{disabled}}" value="{{ tkans }}" bindinput="gettkans"/>
+            </view>
+
+        </view>
+      </view>
+    <button class="btn"  bindtap="{{flagg === 0 ? 'selectAnswer1' : '' }}" >提交</button>
+    <button class="btn"  bindtap="selectAnswer3" >上一题</button>
+    <button class="btn"  bindtap="selectAnswer" hidden="{{!showButton}}">下一题</button>
+    <button class="btn" bindtap="selectAnswer2" hidden="{{!showButton}}" >查看正确答案</button> 
+</view>
